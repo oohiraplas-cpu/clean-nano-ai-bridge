@@ -237,6 +237,7 @@ Screens:
                               DataField: ="Title"
                               Default: =ThisItem.タイトル
                               DisplayName: ="書類名"
+                              Update: =DataCardValue13.Text
                               MaxLength: =DataSourceInfo([@CN_OCR受信箱], DataSourceInfo.MaxLength, タイトル)
                               Required: =true
                               Update: =DataCardValue13.Text
