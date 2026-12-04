@@ -1,0 +1,29 @@
+# S1_Home の Children に追加する想定(提案)。仮名: CN_通知台帳 / 宛先社員ID / 既読
+# S1_Home.OnVisible の末尾にも以下を追加:
+#   ClearCollect(colNotif, Filter(CN_通知台帳, 宛先社員ID = gblEmpID, 既読 = false));
+        - S1_Bell:
+            Control: Classic/Button@2.2.0
+            Properties:
+              BorderColor: =RGBA(126, 65, 160, 1)
+              BorderThickness: =1
+              Color: =RGBA(245, 245, 248, 1)
+              Fill: =RGBA(22, 66, 39, 1)
+              Height: =40
+              OnSelect: =If(gblIdentityVerified, Navigate(S13_Notifications, ScreenTransition.None), Notify("本人確認が完了していません。", NotificationType.Error))
+              Text: ="🔔"
+              Width: =56
+              X: =Parent.Width - 72
+              Y: =16
+        - S1_BellBadge:
+            Control: Label@2.5.1
+            Properties:
+              Align: =Align.Center
+              Color: =RGBA(255, 255, 255, 1)
+              Fill: =RGBA(200, 40, 40, 1)
+              Height: =20
+              Size: =10
+              Text: =If(CountRows(colNotif) > 99, "99+", Text(CountRows(colNotif)))
+              Visible: =CountRows(colNotif) > 0
+              Width: =28
+              X: =Parent.Width - 36
+              Y: =10

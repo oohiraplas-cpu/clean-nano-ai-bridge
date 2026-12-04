@@ -1,0 +1,59 @@
+# 新規画面(提案)。仮名: CN_通知台帳 / 宛先社員ID / 既読 / 本文 / 遷移先
+Screens:
+  S13_Notifications:
+    Properties:
+      Fill: =RGBA(8, 8, 9, 1)
+      OnVisible: |-
+        =IfError(ClearCollect(colNotifAll, Sort(Filter(CN_通知台帳, 宛先社員ID = gblEmpID), Created, SortOrder.Descending)), Notify("通知を読み込めませんでした：" & FirstError.Message, NotificationType.Error))
+    Children:
+      - N_Title:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(160, 255, 190, 1)
+            FontWeight: =FontWeight.Bold
+            Size: =20
+            Text: ="通知"
+            Width: =Parent.Width - 120
+            X: =16
+            Y: =12
+      - N_Back:
+          Control: Classic/Button@2.2.0
+          Properties:
+            OnSelect: =Navigate(S1_Home, ScreenTransition.None)
+            Text: ="戻る"
+            Width: =88
+            X: =Parent.Width - 104
+            Y: =12
+      - N_Empty:
+          Control: Label@2.5.1
+          Properties:
+            Color: =RGBA(190, 190, 196, 1)
+            Text: ="通知はありません"
+            Visible: =CountRows(colNotifAll) = 0
+            X: =16
+            Y: =80
+      - N_List:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Vertical_TwoTextVariant_ver4.0
+          Items: =colNotifAll
+          Properties:
+            Height: =Parent.Height - 70
+            TemplatePadding: =4
+            Width: =Parent.Width
+            Y: =64
+          Children:
+            - N_Row:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Color: =RGBA(245, 245, 248, 1)
+                  Fill: =If(ThisItem.既読, RGBA(18, 18, 20, 1), RGBA(22, 66, 39, 1))
+                  Height: =Parent.TemplateHeight - 8
+                  OnSelect: |-
+                    =IfError(
+                      Patch(CN_通知台帳, LookUp(CN_通知台帳, ID = ThisItem.ID), {既読: true});
+                      ClearCollect(colNotif, Filter(CN_通知台帳, 宛先社員ID = gblEmpID, 既読 = false));
+                      Switch(ThisItem.遷移先.Value, "S2_Calendar", Navigate(S2_Calendar), "S8_Nippo", Navigate(S8_Nippo), "S11_Report", Navigate(S11_Report), Navigate(S1_Home)),
+                      Notify("既読にできませんでした：" & FirstError.Message, NotificationType.Error))
+                  Text: =ThisItem.Title & Char(10) & ThisItem.本文
+                  Width: =Parent.TemplateWidth - 24
+                  X: =12
