@@ -1,0 +1,27 @@
+# Source Snapshot(通知機能適用前)
+
+- 取得元: origin/main @ 3bbb7b76eb01d6a7a2087bc1487843de09949bc2
+- 復元: `git checkout 3bbb7b76eb01d6a7a2087bc1487843de09949bc2 -- powerapps/CN_AI依頼台帳/Source`
+- 注意: これはGit上の正本のスナップショット。Power Apps実環境との一致は未確認(実環境の再取得は未実施)。
+
+## ファイルSHA256(現在の作業ツリーのSource)
+- 4daa2e26e59666973b8353895ce8cef667f73fa115905240f154175f8a453ed5  App.pa.yaml
+- 888204bc3f436538219cfb25a480a96009dedea2cee7843a2d5d5748aebc8c54  MainScreen1.pa.yaml
+- 796adfa0c6049a97773ef432db8c271a1d9d392bb285ea960fd2a727c2a876e8  S10_RegistrationComplete.pa.yaml
+- 5e22f30eb755b36d749b912786996f3dcb92d1b0eca2f3f94a74b0b65af808af  S11_Report.pa.yaml
+- a41e2f8a39f03439c140e5c8a99afc4cdebe9cfdd6995163fdbb0fdcdf91bf33  S12_EquipmentOCR.pa.yaml
+- 12f1bc0ad882b14bd97ebb0dc337743a6224910cf52a75992f98c81815b34640  S18_OcrReadPreview.pa.yaml
+- 7b98548f445df7642a4892c543e81c434be9c1dcc45444b911cb51a66e85c53c  S19_OcrFinalPreview.pa.yaml
+- 46df720ce9fd77e07a601b71107d7a51d0d64ddcb6a51b97407f6ee86415972a  S1_Home.pa.yaml
+- a1455a0ad329a099fafbf8117d51210604d681f0b385a675de59abd7473593c7  S2_Calendar.pa.yaml
+- bd85c1e079a14d27bf2b8cbd5f15a98b867ae2b0014cc6d9ef0dcdccf8648625  S3_Register.pa.yaml
+- 0c1f91e4ca19c1c838cc7ca8a77c8846f5071e1d389e2f78499db1dd0b362426  S4_Summary.pa.yaml
+- 81fe10b12bcd65ab0bb3c9a82514e7d754370ddb545fda559506630f991dcc72  S5_Salary.pa.yaml
+- 6050aa507fd7281178b3599bd0d8ededb6c1804b87ecc38e0f036cadeaa5802c  S6_Members.pa.yaml
+- ea1707264b357e395e6f1c27c41c03f58e0677e1786652fc3fb9292c8b238cff  S7_Settings.pa.yaml
+- f173f47d987fb30a66262d7f427916fcd30d469893a341bf1b75d5a912217c2f  S8_Nippo.pa.yaml
+- 2e23a978b0695fee5152a0989677bccf25dc5b6bbd5d8dd29c4e377af96abbfb  S8_UserOnboarding.pa.yaml
+- 824deb6701b5b744d64b490bb2088ea2879056a203a28208b8ec452294b9f54c  S9_UserConfirm.pa.yaml
+- 92e0b6898c026a1f87f5b2f99f21274080c368532511eccea9910edf3e831586  Screen1.pa.yaml
+- 80e8eea5b2826730c91d255d8d39e5bf34eef9e30d50b5b14b0aaef8acc27877  Screen2.pa.yaml
+- 03801d1a25ff54e304d15e870a78865ee28af4ede9b20f30d22f0362b85e19a2  _EditorState.pa.yaml

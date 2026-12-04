@@ -1,0 +1,13 @@
+{
+  "_note": "POST /sites/{siteId}/lists に送る本文(提案・未実行)。列の内部名は作成後に確認すること。",
+  "displayName": "CN_通知台帳",
+  "list": { "template": "genericList" },
+  "columns": [
+    { "name": "宛先社員ID", "text": {}, "indexed": true },
+    { "name": "種別", "choice": { "choices": ["承認待ち", "日報未提出", "依頼状態変化"], "displayAs": "dropDownMenu" } },
+    { "name": "本文", "text": { "allowMultipleLines": true } },
+    { "name": "遷移先", "choice": { "choices": ["S2_Calendar", "S8_Nippo", "S11_Report"], "displayAs": "dropDownMenu" } },
+    { "name": "既読", "boolean": {}, "defaultValue": { "value": "false" } },
+    { "name": "重複キー", "text": {}, "indexed": true, "enforceUniqueValues": true }
+  ]
+}
